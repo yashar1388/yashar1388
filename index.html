@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlashCards</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">FlashCards</span>
+        </div>
+        <div class="header-actions">
+          <button id="btn-add" class="btn btn-primary">+ New Card</button>
+          <button id="btn-manage" class="btn btn-outline">Manage Decks</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main">
+
+      <!-- Deck Selector -->
+      <section class="deck-section">
+        <h2 class="section-title">Choose a Deck</h2>
+        <div id="deck-list" class="deck-list"></div>
+      </section>
+
+      <!-- Study Area -->
+      <section id="study-area" class="study-area hidden">
+        <div class="study-header">
+          <button id="btn-back" class="btn btn-ghost">← Back</button>
+          <div class="study-info">
+            <span id="deck-title" class="deck-title-label"></span>
+            <span id="progress-label" class="progress-label"></span>
+          </div>
+          <button id="btn-shuffle" class="btn btn-ghost">🔀 Shuffle</button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-wrap">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <!-- Card -->
+        <div class="card-container">
+          <div id="flashcard" class="flashcard">
+            <div class="flashcard-inner">
+              <div class="flashcard-front">
+                <span class="card-side-label">Question</span>
+                <p id="card-front-text" class="card-text"></p>
+                <button class="flip-hint">Tap to flip</button>
+              </div>
+              <div class="flashcard-back">
+                <span class="card-side-label">Answer</span>
+                <p id="card-back-text" class="card-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rating -->
+        <div id="rating-area" class="rating-area hidden">
+          <p class="rating-label">How well did you know this?</p>
+          <div class="rating-buttons">
+            <button class="rating-btn rating-again" data-rating="again">😕 Again</button>
+            <button class="rating-btn rating-hard"  data-rating="hard">😐 Hard</button>
+            <button class="rating-btn rating-good"  data-rating="good">😊 Good</button>
+            <button class="rating-btn rating-easy"  data-rating="easy">🚀 Easy</button>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-buttons">
+          <button id="btn-prev" class="btn btn-outline nav-btn">← Prev</button>
+          <button id="btn-next" class="btn btn-primary nav-btn">Next →</button>
+        </div>
+
+        <!-- Session Complete -->
+        <div id="session-complete" class="session-complete hidden">
+          <div class="complete-card">
+            <div class="complete-emoji">🎉</div>
+            <h2>Session Complete!</h2>
+            <p>You reviewed all <strong id="complete-count"></strong> cards.</p>
+            <div id="stats-grid" class="stats-grid"></div>
+            <div class="complete-actions">
+              <button id="btn-restart" class="btn btn-primary">Study Again</button>
+              <button id="btn-back2" class="btn btn-outline">← Back to Decks</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal: Add / Edit Card -->
+    <div id="modal-card" class="modal-overlay hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modal-title">Add New Card</h3>
+          <button class="modal-close" id="btn-close-modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <label class="form-label">Deck
+            <select id="card-deck" class="form-control"></select>
+          </label>
+          <label class="form-label">Question (Front)
+            <textarea id="card-front" class="form-control" rows="3" placeholder="Enter the question…"></textarea>
+          </label>
+          <label class="form-label">Answer (Back)
+            <textarea id="card-back" class="form-control" rows="3" placeholder="Enter the answer…"></textarea>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button id="btn-save-card" class="btn btn-primary">Save Card</button>
+          <button id="btn-cancel-modal" class="btn btn-outline">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Manage Decks -->
+    <div id="modal-decks" class="modal-overlay hidden">
+      <div class="modal modal-wide">
+        <div class="modal-header">
+          <h3>Manage Decks</h3>
+          <button class="modal-close" id="btn-close-decks">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="new-deck-row">
+            <input id="new-deck-name" class="form-control" placeholder="New deck name…" />
+            <button id="btn-add-deck" class="btn btn-primary">Add Deck</button>
+          </div>
+          <div id="deck-manage-list" class="deck-manage-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
